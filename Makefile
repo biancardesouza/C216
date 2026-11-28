@@ -1,4 +1,4 @@
-.PHONY: help install up down logs db lint format test test-backend test-frontend e2e
+.PHONY: help install up down logs db migrate clean lint format test test-backend test-frontend e2e
 
 help:
 	@echo "make install        instala as dependencias do backend e do frontend"
@@ -6,6 +6,8 @@ help:
 	@echo "make down           derruba os containers"
 	@echo "make logs           acompanha os logs dos containers"
 	@echo "make db             sobe so o banco (para rodar os testes do backend)"
+	@echo "make migrate        aplica as migracoes pendentes no banco do Compose"
+	@echo "make clean          derruba os containers e apaga os dados do banco"
 	@echo "make lint           verifica o codigo com Ruff e Biome"
 	@echo "make format         formata o codigo com Ruff e Biome"
 	@echo "make test           roda os testes do backend e do frontend"
@@ -26,6 +28,12 @@ logs:
 
 db:
 	docker compose up -d --wait db
+
+migrate:
+	docker compose exec api alembic upgrade head
+
+clean:
+	docker compose down -v
 
 lint:
 	cd backend && poetry run ruff check . && poetry run ruff format --check .
