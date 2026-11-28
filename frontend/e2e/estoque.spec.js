@@ -19,7 +19,7 @@ test("cadastra um produto, movimenta o estoque e respeita as regras", async ({ p
   await formulario.getByRole("button", { name: "Cadastrar produto" }).click();
 
   await expect(page.getByText("Produto cadastrado.")).toBeVisible();
-  await expect(page.getByRole("cell", { name: nome, exact: true })).toBeVisible();
+  await expect(page.getByText(nome, { exact: true })).toBeVisible();
 
   // Entrada de 10 unidades
   await page.getByRole("button", { name: `Movimentar ${nome}` }).click();
@@ -53,5 +53,5 @@ test("cadastra um produto, movimenta o estoque e respeita as regras", async ({ p
   await page.getByRole("button", { name: `Excluir ${nome}` }).click();
   await page.getByRole("button", { name: "Sim" }).click();
   await expect(page.getByRole("alert").first()).toContainText("em estoque");
-  await expect(page.getByRole("cell", { name: nome, exact: true })).toBeVisible();
+  await expect(page.getByText(nome, { exact: true })).toBeVisible();
 });

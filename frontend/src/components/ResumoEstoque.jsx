@@ -3,12 +3,16 @@ import { calcularResumo, formatarMoeda } from "../utils/estoque.js";
 function Cartao({ titulo, valor, destaque = false }) {
   return (
     <div
-      className={`rounded-lg border bg-white p-4 shadow-sm ${
+      className={`min-w-0 rounded-lg border bg-white p-3 shadow-sm sm:p-4 ${
         destaque ? "border-amber-300 bg-amber-50" : "border-slate-200"
       }`}
     >
       <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{titulo}</p>
-      <p className={`mt-1 text-2xl font-semibold ${destaque ? "text-amber-700" : ""}`}>{valor}</p>
+      <p
+        className={`mt-1 break-words text-xl font-semibold sm:text-2xl ${destaque ? "text-amber-700" : ""}`}
+      >
+        {valor}
+      </p>
     </div>
   );
 }

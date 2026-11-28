@@ -51,7 +51,7 @@ export default function ProdutoForm({ produto, onSalvar, onCancelar }) {
       onSubmit={enviar}
       noValidate
       aria-label={editando ? "Editar produto" : "Novo produto"}
-      className="space-y-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm"
+      className="space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
     >
       <h2 className="text-lg font-semibold">
         {editando ? `Editar ${produto.nome}` : "Novo produto"}
@@ -115,7 +115,7 @@ export default function ProdutoForm({ produto, onSalvar, onCancelar }) {
         </p>
       )}
 
-      <div className="flex justify-end gap-2">
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <button
           type="button"
           onClick={onCancelar}

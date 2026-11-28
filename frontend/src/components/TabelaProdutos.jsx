@@ -4,7 +4,7 @@ import { formatarMoeda } from "../utils/estoque.js";
 function SituacaoEstoque({ produto }) {
   if (produto.estoque_baixo) {
     return (
-      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
+      <span className="whitespace-nowrap rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
         Estoque baixo
       </span>
     );
@@ -16,7 +16,12 @@ function SituacaoEstoque({ produto }) {
   );
 }
 
-const BOTAO = "rounded-md px-2 py-1 text-xs font-medium";
+// No celular os botões ficam empilhados e maiores, mais fáceis de tocar.
+const BOTAO = "rounded-md px-3 py-1.5 text-xs font-medium sm:px-2 sm:py-1";
+
+// Colunas escondidas em telas pequenas; o essencial continua sempre visível.
+const SO_SM = "hidden sm:table-cell";
+const SO_LG = "hidden lg:table-cell";
 
 function Acoes({ produto, onMovimentar, onEditar, onExcluir }) {
   // A exclusão pede confirmação na própria linha, sem janelas do navegador.
@@ -24,7 +29,7 @@ function Acoes({ produto, onMovimentar, onEditar, onExcluir }) {
 
   if (confirmando) {
     return (
-      <div className="flex justify-end gap-1">
+      <div className="flex flex-wrap items-center justify-end gap-1">
         <span className="self-center text-xs text-slate-600">Excluir?</span>
         <button
           type="button"
@@ -48,7 +53,7 @@ function Acoes({ produto, onMovimentar, onEditar, onExcluir }) {
   }
 
   return (
-    <div className="flex justify-end gap-1">
+    <div className="flex flex-col items-stretch gap-1 sm:flex-row sm:justify-end">
       <button
         type="button"
         onClick={() => onMovimentar(produto)}
@@ -91,29 +96,46 @@ export default function TabelaProdutos({ produtos, onMovimentar, onEditar, onExc
       <table className="w-full text-left text-sm">
         <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
           <tr>
-            <th className="px-4 py-3">SKU</th>
-            <th className="px-4 py-3">Produto</th>
-            <th className="px-4 py-3">Categoria</th>
-            <th className="px-4 py-3 text-right">Preço</th>
-            <th className="px-4 py-3 text-right">Qtd.</th>
-            <th className="px-4 py-3 text-right">Mín.</th>
-            <th className="px-4 py-3">Situação</th>
-            <th className="px-4 py-3 text-right">Ações</th>
+            <th className={`px-4 py-3 ${SO_LG}`}>SKU</th>
+            <th className="px-3 py-3 sm:px-4">Produto</th>
+            <th className={`px-4 py-3 ${SO_LG}`}>Categoria</th>
+            <th className={`px-4 py-3 text-right ${SO_SM}`}>Preço</th>
+            <th className="px-3 py-3 text-right sm:px-4">Qtd.</th>
+            <th className={`px-4 py-3 text-right ${SO_SM}`}>Mín.</th>
+            <th className={`px-4 py-3 ${SO_SM}`}>Situação</th>
+            <th className="px-3 py-3 text-right sm:px-4">Ações</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-100">
           {produtos.map((produto) => (
             <tr key={produto.id} className={produto.estoque_baixo ? "bg-amber-50/60" : undefined}>
-              <td className="px-4 py-3 font-mono text-xs">{produto.sku}</td>
-              <td className="px-4 py-3 font-medium">{produto.nome}</td>
-              <td className="px-4 py-3 text-slate-600">{produto.categoria}</td>
-              <td className="px-4 py-3 text-right">{formatarMoeda(produto.preco)}</td>
-              <td className="px-4 py-3 text-right font-semibold">{produto.quantidade}</td>
-              <td className="px-4 py-3 text-right text-slate-500">{produto.estoque_minimo}</td>
-              <td className="px-4 py-3">
+              <td className={`px-4 py-3 font-mono text-xs ${SO_LG}`}>{produto.sku}</td>
+              <td className="px-3 py-3 sm:px-4">
+                <span className="font-medium break-words">{produto.nome}</span>
+                {/* Em telas pequenas, SKU e categoria aparecem abaixo do nome. */}
+                <span className="block text-xs text-slate-500 lg:hidden">
+                  <span className="font-mono">{produto.sku}</span>
+                  <span className="block">{produto.categoria}</span>
+                </span>
+              </td>
+              <td className={`px-4 py-3 text-slate-600 ${SO_LG}`}>{produto.categoria}</td>
+              <td className={`px-4 py-3 text-right whitespace-nowrap ${SO_SM}`}>
+                {formatarMoeda(produto.preco)}
+              </td>
+              <td className="px-3 py-3 text-right font-semibold sm:px-4">
+                {produto.quantidade}
+                {/* Sem a coluna Situação no celular, o alerta aparece junto da quantidade. */}
+                {produto.estoque_baixo && (
+                  <span className="block text-xs font-medium text-amber-700 sm:hidden">baixo</span>
+                )}
+              </td>
+              <td className={`px-4 py-3 text-right text-slate-500 ${SO_SM}`}>
+                {produto.estoque_minimo}
+              </td>
+              <td className={`px-4 py-3 ${SO_SM}`}>
                 <SituacaoEstoque produto={produto} />
               </td>
-              <td className="px-4 py-3">
+              <td className="px-3 py-3 sm:px-4">
                 <Acoes
                   produto={produto}
                   onMovimentar={onMovimentar}

@@ -59,10 +59,10 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <header className="bg-slate-800 text-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-5">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:py-5">
           <div>
             <h1 className="text-xl font-semibold">Controle de Estoque</h1>
-            <p className="text-sm text-slate-300">Produtos, entradas e saídas</p>
+            <p className="hidden text-sm text-slate-300 sm:block">Produtos, entradas e saídas</p>
           </div>
           {!formulario && (
             <button
@@ -76,7 +76,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-6">
+      <main className="mx-auto max-w-5xl space-y-4 px-4 py-4 sm:space-y-6 sm:py-6">
         {mensagem && <Aviso tipo={mensagem.tipo}>{mensagem.texto}</Aviso>}
 
         {formulario && (

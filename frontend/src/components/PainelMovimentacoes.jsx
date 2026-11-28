@@ -18,14 +18,14 @@ function Historico({ movimentacoes, carregando, erro }) {
     <ul aria-label="Histórico de movimentações" className="divide-y divide-slate-100">
       {movimentacoes.map((m) => (
         <li key={m.id} className="flex items-start justify-between gap-3 py-2 text-sm">
-          <div>
+          <div className="min-w-0">
             <p className="font-medium">
               <span className={m.tipo === "entrada" ? "text-emerald-700" : "text-red-700"}>
                 {m.tipo === "entrada" ? `+${m.quantidade}` : `−${m.quantidade}`}
               </span>{" "}
               {m.tipo === "entrada" ? "Entrada" : "Saída"}
             </p>
-            {m.observacao && <p className="text-xs text-slate-500">{m.observacao}</p>}
+            {m.observacao && <p className="break-words text-xs text-slate-500">{m.observacao}</p>}
           </div>
           <time dateTime={m.criado_em} className="shrink-0 text-xs text-slate-500">
             {formatarDataHora(m.criado_em)}
@@ -93,11 +93,11 @@ export default function PainelMovimentacoes({ produto, onRegistrada, onFechar })
   return (
     <section
       aria-label={`Movimentações de ${produto.nome}`}
-      className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm"
+      className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
     >
       <div className="mb-4 flex items-start justify-between gap-4">
-        <div>
-          <h2 className="text-lg font-semibold">Movimentar {produto.nome}</h2>
+        <div className="min-w-0">
+          <h2 className="break-words text-lg font-semibold">Movimentar {produto.nome}</h2>
           <p className="text-sm text-slate-500">
             <span className="font-mono">{produto.sku}</span> · Saldo atual:{" "}
             <strong data-testid="saldo-atual" className="text-slate-800">
@@ -109,7 +109,7 @@ export default function PainelMovimentacoes({ produto, onRegistrada, onFechar })
         <button
           type="button"
           onClick={onFechar}
-          className="rounded-md border border-slate-300 px-3 py-1 text-sm font-medium hover:bg-slate-50"
+          className="shrink-0 rounded-md border border-slate-300 px-3 py-1 text-sm font-medium hover:bg-slate-50"
         >
           Fechar
         </button>

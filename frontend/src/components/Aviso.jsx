@@ -9,7 +9,7 @@ export default function Aviso({ tipo = "info", children, acao }) {
   return (
     <div
       role={tipo === "erro" ? "alert" : "status"}
-      className={`flex items-center justify-between gap-4 rounded-lg border px-4 py-3 text-sm ${ESTILOS[tipo]}`}
+      className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg border px-4 py-3 text-sm ${ESTILOS[tipo]}`}
     >
       <span>{children}</span>
       {acao}
