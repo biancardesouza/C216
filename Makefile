@@ -1,4 +1,4 @@
-.PHONY: help install up down logs db lint format test test-backend test-frontend
+.PHONY: help install up down logs db lint format test test-backend test-frontend e2e
 
 help:
 	@echo "make install        instala as dependencias do backend e do frontend"
@@ -9,6 +9,7 @@ help:
 	@echo "make lint           verifica o codigo com Ruff e Biome"
 	@echo "make format         formata o codigo com Ruff e Biome"
 	@echo "make test           roda os testes do backend e do frontend"
+	@echo "make e2e            roda os testes E2E com Playwright (precisa do make up)"
 
 install:
 	cd backend && poetry install
@@ -41,3 +42,6 @@ test-backend: db
 
 test-frontend:
 	cd frontend && npm test
+
+e2e:
+	cd frontend && npm run test:e2e

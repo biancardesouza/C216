@@ -7,7 +7,7 @@ histórico de movimentações de cada um.
 ## Tecnologias
 
 - **Backend:** Python 3.12, FastAPI, SQLAlchemy, Alembic, PostgreSQL, Poetry, Ruff, Pytest
-- **Frontend:** React, Vite, Tailwind CSS, Biome, Vitest, Testing Library
+- **Frontend:** React, Vite, Tailwind CSS, Biome, Vitest, Testing Library, Playwright
 - **Infra:** Docker Compose, Makefile
 
 ## Regras de negócio
@@ -41,7 +41,11 @@ make install   # instala as dependências do backend e do frontend
 make lint      # Ruff + Biome
 make format    # formata o código
 make test      # testes do backend (sobe o banco) e do frontend
+make e2e       # testes E2E com Playwright (com o sistema no ar: make up)
 ```
+
+Na primeira vez, instale o navegador do Playwright com
+`cd frontend && npx playwright install chromium`.
 
 Para rodar a API fora do Docker, copie `backend/.env.example` para
 `backend/.env`, suba o banco com `make db` e rode:
@@ -82,4 +86,5 @@ backend/
 frontend/
   src/             componentes React e serviço HTTP
   tests/           unit/ e components/
+  e2e/             testes ponta a ponta com Playwright
 ```
