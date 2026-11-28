@@ -14,7 +14,7 @@ recusadas e os produtos que chegaram ao estoque mínimo ficam destacados.
 
 ## Vídeo demonstrativo
 
-_Link do vídeo:_ (a adicionar)
+_Link do vídeo:_ https://youtu.be/iSI4HAxwVdY
 
 ## Funcionalidades
 
