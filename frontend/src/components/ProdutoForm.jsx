@@ -111,7 +111,7 @@ export default function ProdutoForm({ produto, onSalvar, onCancelar }) {
 
       {!editando && (
         <p className="text-xs text-slate-500">
-          O produto começa com quantidade zero. Use “Entrada” na tabela para abastecer.
+          O produto começa com quantidade zero. Use “Movimentar” na tabela para registrar a entrada.
         </p>
       )}
 
