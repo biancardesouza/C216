@@ -42,5 +42,23 @@ services:
       retries: 10
       start_period: 10s
 
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Quem chama a API é o navegador, então a URL é a vista de fora do Docker.
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 volumes:
   dados_estoque:
